@@ -1,0 +1,165 @@
+{
+  "id": "memory-pgvector",
+  "kind": "memory",
+  "uiHints": {
+    "connection.host": {
+      "label": "Host",
+      "placeholder": "localhost",
+      "help": "PostgreSQL server hostname"
+    },
+    "connection.port": {
+      "label": "Port",
+      "placeholder": "5432",
+      "help": "PostgreSQL server port"
+    },
+    "connection.database": {
+      "label": "Database",
+      "placeholder": "openclaw",
+      "help": "PostgreSQL database name"
+    },
+    "connection.user": {
+      "label": "User",
+      "placeholder": "openclaw",
+      "help": "PostgreSQL user"
+    },
+    "connection.password": {
+      "label": "Password",
+      "sensitive": true,
+      "help": "PostgreSQL password (or use ${PG_PASSWORD})"
+    },
+    "connection.ssl": {
+      "label": "SSL",
+      "help": "Enable SSL for the connection",
+      "advanced": true
+    },
+    "embedding.apiKey": {
+      "label": "OpenAI API Key",
+      "sensitive": true,
+      "placeholder": "sk-proj-...",
+      "help": "API key for embeddings (or use ${OPENAI_API_KEY})"
+    },
+    "embedding.model": {
+      "label": "Embedding Model",
+      "placeholder": "text-embedding-3-small",
+      "help": "OpenAI embedding model to use"
+    },
+    "embedding.baseUrl": {
+      "label": "Embedding Base URL",
+      "placeholder": "https://api.openai.com/v1",
+      "help": "Base URL for compatible providers (e.g. http://localhost:11434/v1)",
+      "advanced": true
+    },
+    "embedding.dimensions": {
+      "label": "Dimensions",
+      "placeholder": "1536",
+      "help": "Vector dimensions (auto-detected for known models)",
+      "advanced": true
+    },
+    "search.hybrid": {
+      "label": "Hybrid Search",
+      "help": "Combine vector and full-text search for better results"
+    },
+    "search.vectorWeight": {
+      "label": "Vector Weight",
+      "placeholder": "0.7",
+      "help": "Weight for vector search results in hybrid mode",
+      "advanced": true
+    },
+    "search.textWeight": {
+      "label": "Text Weight",
+      "placeholder": "0.3",
+      "help": "Weight for full-text search results in hybrid mode",
+      "advanced": true
+    },
+    "search.maxResults": {
+      "label": "Max Results",
+      "placeholder": "20",
+      "help": "Maximum number of search results",
+      "advanced": true
+    },
+    "autoCapture": {
+      "label": "Auto-Capture",
+      "help": "Automatically capture important information from conversations"
+    },
+    "autoRecall": {
+      "label": "Auto-Recall",
+      "help": "Automatically inject relevant memories into context"
+    },
+    "sync.watch": {
+      "label": "Watch Files",
+      "help": "Watch memory files for changes and auto-sync",
+      "advanced": true
+    }
+  },
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "connection": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "host": { "type": "string" },
+          "port": { "type": "number" },
+          "database": { "type": "string" },
+          "user": { "type": "string" },
+          "password": { "type": "string" },
+          "ssl": { "type": "boolean" },
+          "schema": { "type": "string" },
+          "poolMax": { "type": "number" },
+          "poolIdleTimeoutMs": { "type": "number" }
+        },
+        "required": ["host", "database", "user"]
+      },
+      "embedding": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "apiKey": { "type": "string" },
+          "model": { "type": "string" },
+          "baseUrl": { "type": "string" },
+          "dimensions": { "type": "number" }
+        },
+        "required": ["apiKey"]
+      },
+      "search": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "hybrid": { "type": "boolean" },
+          "vectorWeight": { "type": "number" },
+          "textWeight": { "type": "number" },
+          "maxResults": { "type": "number" },
+          "minScore": { "type": "number" },
+          "mmrEnabled": { "type": "boolean" },
+          "mmrLambda": { "type": "number" },
+          "temporalDecayEnabled": { "type": "boolean" },
+          "temporalDecayHalfLifeDays": { "type": "number" }
+        }
+      },
+      "autoCapture": { "type": "boolean" },
+      "autoRecall": { "type": "boolean" },
+      "captureMaxChars": { "type": "number", "minimum": 100, "maximum": 10000 },
+      "summary": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "model": { "type": "string" },
+          "maxTokens": { "type": "number", "minimum": 50, "maximum": 2000 },
+          "enabled": { "type": "boolean" }
+        }
+      },
+      "sync": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "watch": { "type": "boolean" },
+          "debounceMs": { "type": "number" },
+          "chunkTokens": { "type": "number" },
+          "chunkOverlap": { "type": "number" }
+        }
+      }
+    },
+    "required": ["connection", "embedding"]
+  }
+}
